@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="นโยบายความเป็นส่วนตัวสำหรับ Chrome Extension เซียนวิเคราะห์บอล & บาสสด 2026" />
+  <meta name="robots" content="index, follow" />
+  <title>นโยบายความเป็นส่วนตัว — เซียนวิเคราะห์บอล &amp; บาสสด 2026</title>
+  <style>
+    :root {
+      --bg:      #0d1117;
+      --surface: #161b22;
+      --border:  #30363d;
+      --green:   #00d4aa;
+      --gold:    #f5c842;
+      --text:    #e6edf3;
+      --muted:   #8b949e;
+      --red:     #ff4d6d;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Sarabun', 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #111827 0%, #1a2850 100%);
+      border-bottom: 2px solid var(--green);
+      padding: 36px 24px 28px;
+      text-align: center;
+    }
+    .logo { font-size: 48px; margin-bottom: 10px; }
+    header h1 {
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      color: var(--green);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 14px;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: var(--gold);
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 820px;
+      margin: 40px auto;
+      padding: 0 24px 60px;
+    }
+
+    /* ── TABLE OF CONTENTS ── */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 36px;
+    }
+    .toc h2 { font-size: 1rem; color: var(--green); margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; }
+    .toc li { margin-bottom: 4px; font-size: 0.9rem; }
+
+    /* ── SECTION ── */
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    section h2 {
+      font-size: 1.15rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    section h2 .num {
+      background: var(--green);
+      color: #000;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+    section p { color: var(--muted); margin-bottom: 10px; font-size: 0.95rem; }
+    section p:last-child { margin-bottom: 0; }
+    section ul, section ol {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    section li { margin-bottom: 6px; }
+    .highlight {
+      background: rgba(0,212,170,0.07);
+      border: 1px solid rgba(0,212,170,0.25);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .no-collect {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: rgba(0,212,170,0.05);
+      border: 1px solid rgba(0,212,170,0.2);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+    }
+    .no-collect .icon { font-size: 1.2rem; flex-shrink: 0; }
+    .warning-box {
+      background: rgba(255,77,109,0.08);
+      border: 1px solid rgba(255,77,109,0.3);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #ffaab8;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    footer strong { color: var(--green); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      section { padding: 18px 16px; }
+      .container { padding: 0 14px 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       HEADER
+  ════════════════════════════════════════ -->
+  <header>
+    <div class="logo">⚽🏀</div>
+    <h1>นโยบายความเป็นส่วนตัว</h1>
+    <p>เซียนวิเคราะห์บอล &amp; บาสสด: อัตราต่อรองล่าสุดและทางเข้าเว็บที่เชื่อถือได้ 2026</p>
+    <span class="badge">อัปเดตล่าสุด: 19 มีนาคม 2026</span>
+  </header>
+
+  <div class="container">
+
+    <!-- ══ TABLE OF CONTENTS ══ -->
+    <div class="toc">
+      <h2>📋 สารบัญ</h2>
+      <ol>
+        <li><a href="#sec1">ข้อมูลที่เราไม่เก็บรวบรวม</a></li>
+        <li><a href="#sec2">ข้อมูลที่จัดเก็บในเครื่องของคุณ</a></li>
+        <li><a href="#sec3">การใช้สิทธิ์ (Permissions)</a></li>
+        <li><a href="#sec4">บริการของบุคคลที่สาม</a></li>
+        <li><a href="#sec5">คุกกี้และการติดตาม</a></li>
+        <li><a href="#sec6">ความปลอดภัยของข้อมูล</a></li>
+        <li><a href="#sec7">สิทธิ์ของผู้ใช้</a></li>
+        <li><a href="#sec8">การเปลี่ยนแปลงนโยบาย</a></li>
+        <li><a href="#sec9">ข้อจำกัดความรับผิดชอบ</a></li>
+        <li><a href="#sec10">ติดต่อเรา</a></li>
+      </ol>
+    </div>
+
+    <!-- ══ INTRO ══ -->
+    <section style="border-left: 4px solid var(--green);">
+      <p>
+        ยินดีต้อนรับสู่ <strong style="color:var(--green)">เซียนวิเคราะห์บอล &amp; บาสสด 2026</strong>
+        ส่วนขยาย Chrome ที่พัฒนาขึ้นเพื่อให้ข้อมูลสกอร์สด อัตราต่อรอง และทีเด็ดกีฬาแก่ผู้ใช้
+        นโยบายนี้อธิบายว่าเราจัดการข้อมูลของคุณอย่างไร
+      </p>
+      <div class="highlight">
+        🛡️ <strong>สรุปสั้น:</strong> ส่วนขยายนี้ <strong>ไม่เก็บ ไม่ส่ง และไม่ขายข้อมูลส่วนตัวใดๆ</strong>
+        ของคุณไปยังเซิร์ฟเวอร์ภายนอก ข้อมูลทั้งหมดอยู่ในเครื่องของคุณเท่านั้น
+      </div>
+    </section>
+
+    <!-- ══ 1. ข้อมูลที่ไม่เก็บ ══ -->
+    <section id="sec1">
+      <h2><span class="num">1</span> ข้อมูลที่เราไม่เก็บรวบรวม</h2>
+      <div class="no-collect">
+        <span class="icon">🚫</span>
+        <div><strong>ข้อมูลส่วนบุคคล</strong> — ชื่อ อีเมล หมายเลขโทรศัพท์ ที่อยู่</div>
+      </div>
+      <div class="no-collect">
+        <span class="icon">🚫</span>
+        <div><strong>ข้อมูลทางการเงิน</strong> — บัตรเครดิต ข้อมูลธนาคาร ประวัติการเดิมพัน</div>
+      </div>
+      <div class="no-collect">
+        <span class="icon">🚫</span>
+        <div><strong>ประวัติการท่องเว็บ</strong> — URL เว็บที่เยี่ยมชม พฤติกรรมการเบราส์</div>
+      </div>
+      <div class="no-collect">
+        <span class="icon">🚫</span>
+        <div><strong>ตำแหน่งที่ตั้ง</strong> — GPS หรือ IP สำหรับระบุพิกัด</div>
+      </div>
+      <div class="no-collect">
+        <span class="icon">🚫</span>
+        <div><strong>ข้อมูลอุปกรณ์</strong> — ID อุปกรณ์ ข้อมูลฮาร์ดแวร์ หรือข้อมูลการติดตาม</div>
+      </div>
+    </section>
+
+    <!-- ══ 2. ข้อมูลที่จัดเก็บในเครื่อง ══ -->
+    <section id="sec2">
+      <h2><span class="num">2</span> ข้อมูลที่จัดเก็บในเครื่องของคุณ</h2>
+      <p>ส่วนขยายใช้ <code style="color:var(--green);background:rgba(0,212,170,0.1);padding:1px 6px;border-radius:4px">chrome.storage.local</code>
+        เพื่อบันทึกการตั้งค่าส่วนตัวของผู้ใช้ <strong style="color:var(--text)">ภายในเครื่องของคุณเท่านั้น</strong> ได้แก่:</p>
+      <ul>
+        <li>ลีกโปรดที่เลือก (เช่น พรีเมียร์ลีก, NBA)</li>
+        <li>การตั้งค่าการแจ้งเตือน (เปิด/ปิด)</li>
+        <li>เวลาล่าสุดที่ refresh ข้อมูล</li>
+      </ul>
+      <p style="margin-top:12px">ข้อมูลเหล่านี้ <strong style="color:var(--text)">ไม่ถูกส่งไปยังเซิร์ฟเวอร์ใดๆ</strong>
+        และจะถูกลบทันทีเมื่อคุณถอนการติดตั้งส่วนขยาย</p>
+    </section>
+
+    <!-- ══ 3. Permissions ══ -->
+    <section id="sec3">
+      <h2><span class="num">3</span> การใช้สิทธิ์ (Permissions)</h2>
+      <p>ส่วนขยายร้องขอสิทธิ์ต่อไปนี้ พร้อมเหตุผล:</p>
+      <ul>
+        <li>
+          <strong style="color:var(--text)">storage</strong> —
+          บันทึกการตั้งค่าลีกโปรดและการแจ้งเตือนในเครื่องของคุณ
+        </li>
+        <li>
+          <strong style="color:var(--text)">alarms</strong> —
+          ตั้งเวลาอัปเดต Badge (จำนวนแมตช์สด) ทุก 1 นาที
+        </li>
+        <li>
+          <strong style="color:var(--text)">notifications</strong> —
+          ส่งการแจ้งเตือน (เฉพาะเมื่อผู้ใช้เปิดใช้งาน) เมื่อมีประตูหรือแมตช์เริ่ม
+        </li>
+        <li>
+          <strong style="color:var(--text)">tabs</strong> —
+          เปิดลิงก์เว็บแนะนำในแท็บใหม่เมื่อผู้ใช้คลิก
+        </li>
+      </ul>
+      <div class="highlight">
+        ✅ ไม่มีการขอสิทธิ์ <code>history</code>, <code>cookies</code>, <code>geolocation</code>,
+        <code>identity</code> หรือสิทธิ์ที่ละเอียดอ่อนอื่นใด
+      </div>
+    </section>
+
+    <!-- ══ 4. Third Party ══ -->
+    <section id="sec4">
+      <h2><span class="num">4</span> บริการของบุคคลที่สาม</h2>
+      <p>เว็บไซต์แนะนำในแท็บ "เว็บแนะนำ" เป็นลิงก์ไปยังเว็บภายนอก เช่น Flashscore, Sofascore, ESPN
+        ซึ่งมีนโยบายความเป็นส่วนตัวของตนเอง เราแนะนำให้อ่านนโยบายของแต่ละเว็บก่อนใช้งาน</p>
+      <p>
+        ส่วนขยายนี้ <strong style="color:var(--text)">ไม่มีการเชื่อมต่อ API ภายนอก</strong>
+        ในเวอร์ชันปัจจุบัน ข้อมูลทั้งหมดเป็น demo data ที่บันทึกอยู่ในโค้ด
+      </p>
+    </section>
+
+    <!-- ══ 5. Cookies ══ -->
+    <section id="sec5">
+      <h2><span class="num">5</span> คุกกี้และการติดตาม</h2>
+      <p>ส่วนขยายนี้ <strong style="color:var(--text)">ไม่ใช้คุกกี้</strong> ไม่มีระบบ analytics
+        ไม่มีการติดตามพฤติกรรม และไม่มีการใช้ tracking pixels</p>
+      <div class="highlight">🍪 ไม่มีคุกกี้ · ไม่มี Fingerprinting · ไม่มี Analytics</div>
+    </section>
+
+    <!-- ══ 6. Security ══ -->
+    <section id="sec6">
+      <h2><span class="num">6</span> ความปลอดภัยของข้อมูล</h2>
+      <ul>
+        <li>ส่วนขยายปฏิบัติตาม <strong style="color:var(--text)">Content Security Policy (CSP)</strong> ที่เข้มงวด</li>
+        <li>โค้ดทั้งหมดใช้ <strong style="color:var(--text)">Manifest V3</strong> ซึ่งเป็นมาตรฐานความปลอดภัยล่าสุดของ Chrome</li>
+        <li>ไม่มีการโหลด remote code หรือ inline script ใดๆ</li>
+        <li>ไม่มีการส่งข้อมูลไปยัง external server</li>
+      </ul>
+    </section>
+
+    <!-- ══ 7. สิทธิ์ผู้ใช้ ══ -->
+    <section id="sec7">
+      <h2><span class="num">7</span> สิทธิ์ของผู้ใช้</h2>
+      <p>คุณสามารถ:</p>
+      <ul>
+        <li><strong style="color:var(--text)">ลบข้อมูลทั้งหมด</strong> — โดยการถอนการติดตั้งส่วนขยาย</li>
+        <li><strong style="color:var(--text)">ปิดการแจ้งเตือน</strong> — ผ่านการตั้งค่าใน Popup</li>
+        <li><strong style="color:var(--text)">ตรวจสอบสิทธิ์</strong> — ผ่าน <code style="color:var(--green)">chrome://extensions</code></li>
+      </ul>
+    </section>
+
+    <!-- ══ 8. การเปลี่ยนแปลง ══ -->
+    <section id="sec8">
+      <h2><span class="num">8</span> การเปลี่ยนแปลงนโยบาย</h2>
+      <p>หากมีการเปลี่ยนแปลงนโยบายความเป็นส่วนตัว เราจะ:</p>
+      <ul>
+        <li>อัปเดตวันที่ "อัปเดตล่าสุด" ด้านบน</li>
+        <li>แจ้งผ่าน Chrome Web Store release notes</li>
+        <li>เพิ่มเวอร์ชันหมายเลขในหน้านี้</li>
+      </ul>
+      <p>การใช้งานต่อเนื่องหลังการเปลี่ยนแปลงถือว่าคุณยอมรับนโยบายใหม่</p>
+    </section>
+
+    <!-- ══ 9. Disclaimer ══ -->
+    <section id="sec9">
+      <h2><span class="num">9</span> ข้อจำกัดความรับผิดชอบ</h2>
+      <div class="warning-box">
+        ⚠️ <strong>สำคัญ:</strong> เนื้อหาทั้งหมดในส่วนขยายนี้มีไว้เพื่อ
+        <strong>ความบันเทิงและข้อมูลเท่านั้น</strong> ไม่ใช่คำแนะนำทางการเงินหรือการพนัน
+        ผู้พัฒนาไม่รับผิดชอบต่อการสูญเสียใดๆ ที่เกิดจากการตัดสินใจโดยอ้างอิงข้อมูลจากส่วนขยายนี้
+        โปรดตรวจสอบกฎหมายท้องถิ่นก่อนใช้งานเว็บพนันในประเทศของคุณ
+      </div>
+    </section>
+
+    <!-- ══ 10. ติดต่อ ══ -->
+    <section id="sec10">
+      <h2><span class="num">10</span> ติดต่อเรา</h2>
+      <p>หากมีคำถามเกี่ยวกับนโยบายความเป็นส่วนตัว ติดต่อได้ผ่าน:</p>
+      <ul>
+        <li>
+          <strong style="color:var(--text)">Chrome Web Store:</strong>
+          ส่งข้อความผ่านหน้า Support ของส่วนขยาย
+        </li>
+        <li>
+          <strong style="color:var(--text)">เวอร์ชันนโยบายนี้:</strong> 1.0.0
+        </li>
+        <li>
+          <strong style="color:var(--text)">วันที่มีผลบังคับใช้:</strong> 19 มีนาคม 2026
+        </li>
+      </ul>
+    </section>
+
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <p>© 2026 <strong>เซียนวิเคราะห์บอล &amp; บาสสด</strong> · นโยบายความเป็นส่วนตัว v1.0.0</p>
+    <p style="margin-top:6px">เนื้อหาเพื่อความบันเทิงเท่านั้น · โปรดเล่นพนันอย่างมีความรับผิดชอบ</p>
+  </footer>
+
+</body>
+</html>
